@@ -1,0 +1,42 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OctoPrint-TabOrder"
+version = "1.1.0"
+description = "Simple plugin to allow reordering of tabs within OctoPrint."
+authors = [
+    { name = "jneilliii", email = "jneilliii+octoprint@gmail.com" },
+]
+requires-python = ">=3.7,<4"
+dependencies = []
+dynamic = [
+    "license",
+]
+
+[project.entry-points."octoprint.plugin"]
+taborder = "octoprint_taborder"
+
+[project.urls]
+Homepage = "https://github.com/jneilliii/OctoPrint-TabOrder"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_taborder",
+    "octoprint_taborder.*",
+]

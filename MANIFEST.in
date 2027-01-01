@@ -1,2 +1,5 @@
 include README.md
 include requirements.txt
+recursive-include octoprint_taborder/templates *
+recursive-include octoprint_taborder/translations *
+recursive-include octoprint_taborder/static *

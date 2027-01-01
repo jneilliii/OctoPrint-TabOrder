@@ -62,6 +62,9 @@ class taborder(octoprint.plugin.AssetPlugin,
 			self._settings.global_set(["appearance","components","order","tab"],flattened_tabs)
 
 	##-- Template mixin
+	def is_template_autoescaped(self):
+		return True
+
 	def get_template_configs(self):
 		return [dict(type="settings",custom_bindings=True)]
 
@@ -81,13 +84,13 @@ class taborder(octoprint.plugin.AssetPlugin,
 				repo="OctoPrint-TabOrder",
 				current=self._plugin_version,
                 stable_branch=dict(
-                    name="Stable", branch="master", comittish=["master"]
+                    name="Stable", branch="master", commitish=["master"]
                 ),
                 prerelease_branches=[
                     dict(
                         name="Release Candidate",
                         branch="rc",
-                        comittish=["rc", "master"],
+                        commitish=["rc", "master"],
                     )
                 ],
 
